@@ -1,8 +1,9 @@
 #! /usr/bin/env python
-
+import os
 import rospy
-from std_srvs.srv import Empty, EmptyResponse # you import the service message python classes generated from Empty.srv.
+from sumit_xl_tools.srv import SumitXLPose, SumitXLPoseResponse, SumitXLPoseRequest
 from geometry_msgs.msg import PoseWithCovarianceStamped
+import rospkg
 
 """
 # topic: /amcl_pose
@@ -28,17 +29,38 @@ geometry_msgs/PoseWithCovariance pose
 
 class SummitXLPose(object):
     def __init__(self):
-        self.pose_service = rospy.Service('/get_pose_sumitxl_service', Empty , self.pose_service_callback) # create the Service called my_service with the defined callback
+        self.pose_service = rospy.Service('/get_pose_sumitxl_service', SumitXLPose , self.pose_service_callback) # create the Service called my_service with the defined callback
         rospy.Subscriber("/amcl_pose", PoseWithCovarianceStamped, self.amcl_pose_callback)
         self.pose_now = PoseWithCovarianceStamped()
+        
+        rospack = rospkg.RosPack()
+        self.spot_file_path = rospack.get_path('sumit_xl_tools') + "/spots/spots_saved.txt"
+        
+        try:
+            os.remove(self.spot_file_path)
+        except:
+            rospy.loginfo("File Not Found "+str(self.spot_file_path) )
+        # Init File for Spot saving
+        file2write=open(self.spot_file_path,'a')
+        file2write.write("### This is the Spot Saving File ###\n")
+        file2write.close()
         
     def start_loop_service(self):
         rospy.spin() # mantain the service open.
         
     def pose_service_callback(self, request):
-        rospy.loginfo(self.pose_now)
-        return EmptyResponse() # the service Response class, in this case EmptyResponse
+        spot_name = request.label
         
+        with open(self.spot_file_path, "a") as myfile:
+            spot_pose = self.pose_now.pose.pose
+            myfile.write(spot_name+":\n"+str(spot_pose)+"\n\n")
+
+        response = SumitXLPoseResponse()
+        response.navigation_successfull = True
+        response.message = "Spot <"+spot_name+"> Saved"
+
+        return response
+    
     def amcl_pose_callback(self, message):
         self.pose_now = message
         
