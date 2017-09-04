@@ -5,10 +5,8 @@ Panels:
     Property Tree Widget:
       Expanded:
         - /Global Options1
-        - /LaserScan1
         - /LaserScan1/Status1
         - /Map1/Status1
-        - /PoseArray1
       Splitter Ratio: 0.5
     Tree Height: 462
   - Class: rviz/Selection
@@ -204,7 +202,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 12.8599
+      Distance: 17.4895
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.06
         Stereo Focal Distance: 1
