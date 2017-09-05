@@ -84,12 +84,6 @@ class LegDetector(object):
 
     def leg_detect_callback(self,data):
         for people_object in data.people:
-            rospy.loginfo("#############")
-            rospy.loginfo("Name="+str(people_object.name))
-            rospy.loginfo("Object ID="+str(people_object.object_id))
-            rospy.loginfo("Pos="+str(people_object.pos))
-            rospy.loginfo("Reliability"+str(people_object.reliability))
-            rospy.loginfo("#############")
             self.markerbasics_object.update_position(people_object.pos, people_object.reliability)
     
     def start_loop(self):

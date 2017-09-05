@@ -34,5 +34,6 @@
 
     <include file="$(find sumit_xl_tools)/launch/start_movebase.launch" />
     <include file="$(find sumit_xl_tools)/launch/start_person.launch" />
+    <include file="$(find sumit_xl_tools)/launch/start_legdetector.launch" />
 
 </launch>
