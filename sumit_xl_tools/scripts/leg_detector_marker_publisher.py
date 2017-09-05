@@ -42,7 +42,6 @@ class MarkerBasics(object):
         self.marker_object.color.b = 0.0
         # This has to be otherwise it will be transparent
         self.marker_object.color.a = 0.0
-        #self.marker_object.mesh_resource = "package://haro_description/meshes/turtle_real_textures.dae"
         self.marker_object.mesh_resource = "package://person_sim/models/person_standing/meshes/standingv2.dae"
         self.marker_object.mesh_use_embedded_materials = True
         # If we want it for ever, 0, otherwise seconds before desapearing
