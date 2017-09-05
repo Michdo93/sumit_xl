@@ -34,7 +34,7 @@ class SummitXLPose(object):
         self.pose_now = PoseWithCovarianceStamped()
         
         rospack = rospkg.RosPack()
-        self.spot_file_path = rospack.get_path('sumit_xl_tools') + "/spots/spots_saved.txt"
+        self.spot_file_path = rospack.get_path('sumit_xl_tools') + "/spots/spots_saved.yaml"
         
         try:
             os.remove(self.spot_file_path)
@@ -50,16 +50,22 @@ class SummitXLPose(object):
         
     def pose_service_callback(self, request):
         spot_name = request.label
+        spot_pose = self.pose_now.pose.pose
         
-        with open(self.spot_file_path, "a") as myfile:
-            spot_pose = self.pose_now.pose.pose
-            myfile.write(spot_name+":\n"+str(spot_pose)+"\n\n")
-
+        self.save_spot_in_yaml(spot_name, spot_pose)
+        
         response = SumitXLPoseResponse()
         response.navigation_successfull = True
         response.message = "Spot <"+spot_name+"> Saved"
 
         return response
+    
+    
+    def save_spot_in_yaml(self, spot_name, spot_pose):
+        
+        with open(self.spot_file_path, "a") as myfile:
+            myfile.write(spot_name+":\n"+str(spot_pose)+"\n\n")
+   
     
     def amcl_pose_callback(self, message):
         self.pose_now = message
