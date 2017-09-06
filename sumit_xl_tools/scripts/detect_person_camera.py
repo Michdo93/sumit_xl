@@ -20,6 +20,7 @@ class DetectPersonCam(object):
         self.init_time = rospy.get_time()
         self.now_pitch = 0
         self.now_roll = 0
+        self.process_this_frame = True
         
     def camera_callback(self,data):
         
@@ -29,7 +30,11 @@ class DetectPersonCam(object):
         except CvBridgeError as e:
             print(e)
 
-        self.pedestrian_detector.detect_pedestrian(cv_image)
+        # To process only half of the images for faster performance
+        if self.process_this_frame:
+            self.pedestrian_detector.detect_pedestrian(cv_image)
+        
+        self.process_this_frame = not self.process_this_frame
         """
         self.now_time = rospy.get_time()
         if self.now_time - self.init_time > 1.0:

@@ -29,9 +29,10 @@ class PedestrianDetector(object):
     		padding=(8, 8), scale=1.05)
     
     	# draw the original bounding boxes
+    	"""
     	for (x, y, w, h) in rects:
     		cv2.rectangle(orig, (x, y), (x + w, y + h), (0, 0, 255), 2)
-    
+        """
     	# apply non-maxima suppression to the bounding boxes using a
     	# fairly large overlap threshold to try to maintain overlapping
     	# boxes that are still people
@@ -48,6 +49,6 @@ class PedestrianDetector(object):
     		filename, len(rects), len(pick)))
     
     	# show the output images
-    	cv2.imshow("Before NMS", orig)
-    	cv2.imshow("After NMS", image)
+    	#cv2.imshow("Before NMS", orig)
+    	cv2.imshow("Pdestrian CAM", image)
     	cv2.waitKey(1)
