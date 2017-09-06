@@ -5,9 +5,7 @@ Panels:
     Property Tree Widget:
       Expanded:
         - /Map1/Status1
-        - /TF1
         - /TF1/Frames1
-        - /Marker1
       Splitter Ratio: 0.5
     Tree Height: 462
   - Class: rviz/Selection
@@ -28,7 +26,7 @@ Panels:
     Experimental: false
     Name: Time
     SyncMode: 0
-    SyncSource: ""
+    SyncSource: LaserScan
 Visualization Manager:
   Class: ""
   Displays:
@@ -50,7 +48,7 @@ Visualization Manager:
       Plane Cell Count: 10
       Reference Frame: <Fixed Frame>
       Value: true
-    - Alpha: 0.2
+    - Alpha: 1
       Class: rviz/RobotModel
       Collision Enabled: false
       Enabled: true
@@ -144,7 +142,7 @@ Visualization Manager:
       Color: 255; 255; 255
       Color Transformer: Intensity
       Decay Time: 0
-      Enabled: false
+      Enabled: true
       Invert Rainbow: false
       Max Color: 255; 255; 255
       Max Intensity: 999999
@@ -161,16 +159,16 @@ Visualization Manager:
       Unreliable: false
       Use Fixed Frame: true
       Use rainbow: true
-      Value: false
+      Value: true
     - Alpha: 0.7
       Class: rviz/Map
       Color Scheme: map
       Draw Behind: false
-      Enabled: false
+      Enabled: true
       Name: Map
       Topic: /map
       Unreliable: false
-      Value: false
+      Value: true
     - Arrow Length: 0.3
       Class: rviz/PoseArray
       Color: 255; 25; 0
@@ -223,7 +221,7 @@ Visualization Manager:
       Buffer Length: 1
       Class: rviz/Path
       Color: 255; 85; 255
-      Enabled: false
+      Enabled: true
       Head Diameter: 0.3
       Head Length: 0.2
       Length: 0.3
@@ -240,15 +238,15 @@ Visualization Manager:
       Shaft Length: 0.1
       Topic: /move_base/DWAPlannerROS/global_plan
       Unreliable: false
-      Value: false
+      Value: true
     - Arrow Length: 0.3
       Class: rviz/PoseArray
-      Color: 0; 255; 0
-      Enabled: false
+      Color: 0; 0; 0
+      Enabled: true
       Name: WayPoints
       Topic: /waypoints
       Unreliable: false
-      Value: false
+      Value: true
     - Class: jsk_rviz_plugin/CameraInfo
       Enabled: false
       Image Topic: ""
@@ -265,78 +263,19 @@ Visualization Manager:
       show polygons: true
       use image: false
     - Class: rviz/TF
-      Enabled: true
+      Enabled: false
       Frame Timeout: 15
       Frames:
         All Enabled: false
-        back_left_wheel:
-          Value: false
-        back_right_wheel:
-          Value: false
-        base_footprint:
-          Value: false
-        base_link:
-          Value: true
-        camera_frame:
-          Value: false
-        camera_link:
-          Value: false
-        camera_optical_frame:
-          Value: true
-        camera_pan_link:
-          Value: true
-        camera_tilt_link:
-          Value: false
-        front_left_wheel:
-          Value: false
-        front_right_wheel:
-          Value: false
-        gps_link:
-          Value: false
-        hokuyo_base_link:
-          Value: false
-        imu_link:
-          Value: false
-        map:
-          Value: false
-        odom:
-          Value: false
-        person_standing:
-          Value: true
       Marker Scale: 1
       Name: TF
       Show Arrows: true
       Show Axes: true
       Show Names: true
       Tree:
-        map:
-          odom:
-            base_footprint:
-              base_link:
-                back_left_wheel:
-                  {}
-                back_right_wheel:
-                  {}
-                camera_link:
-                  camera_pan_link:
-                    camera_tilt_link:
-                      camera_frame:
-                        camera_optical_frame:
-                          {}
-                front_left_wheel:
-                  {}
-                front_right_wheel:
-                  {}
-                gps_link:
-                  {}
-                hokuyo_base_link:
-                  {}
-                imu_link:
-                  {}
-          person_standing:
-            {}
+        {}
       Update Interval: 0
-      Value: true
+      Value: false
     - Class: rviz/Camera
       Enabled: false
       Image Rendering: background and overlay
@@ -395,22 +334,22 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 3.51058
+      Distance: 6.12862
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.06
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: -0.966214
-        Y: -1.71266
-        Z: -0.70055
+        X: 0.82327
+        Y: 1.47984
+        Z: -0.702986
       Name: Current View
       Near Clip Distance: 0.01
-      Pitch: 0.434797
+      Pitch: 0.474797
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 1.0504
+      Yaw: 5.15858
     Saved: ~
 Window Geometry:
   Camera:
