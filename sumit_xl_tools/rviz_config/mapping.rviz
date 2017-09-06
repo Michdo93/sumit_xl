@@ -5,6 +5,7 @@ Panels:
     Property Tree Widget:
       Expanded:
         - /Map1/Status1
+        - /TF1
         - /TF1/Frames1
         - /Marker1
       Splitter Ratio: 0.5
@@ -283,7 +284,7 @@ Visualization Manager:
         camera_optical_frame:
           Value: true
         camera_pan_link:
-          Value: false
+          Value: true
         camera_tilt_link:
           Value: false
         front_left_wheel:
@@ -347,7 +348,6 @@ Visualization Manager:
       Unreliable: false
       Value: false
       Visibility:
-        "": true
         CameraInfo: true
         GlobalCostmap: true
         GlobalPath: true
@@ -356,6 +356,7 @@ Visualization Manager:
         LocalCostmap: true
         LocalPath: true
         Map: true
+        Marker: true
         PoseArray: true
         RobotModel: true
         TF: true
@@ -363,13 +364,13 @@ Visualization Manager:
         WayPoints: true
       Zoom Factor: 1
     - Class: rviz/Marker
-      Enabled: true
+      Enabled: false
       Marker Topic: /marker_person_detected_leg
       Name: Marker
       Namespaces:
-        haro: true
+        {}
       Queue Size: 100
-      Value: true
+      Value: false
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
@@ -394,22 +395,22 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 10.0514
+      Distance: 3.51058
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.06
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 0.229554
-        Y: -3.13335
-        Z: -2.23663
+        X: -0.966214
+        Y: -1.71266
+        Z: -0.70055
       Name: Current View
       Near Clip Distance: 0.01
-      Pitch: 0.679797
+      Pitch: 0.434797
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 0.9904
+      Yaw: 1.0504
     Saved: ~
 Window Geometry:
   Camera:

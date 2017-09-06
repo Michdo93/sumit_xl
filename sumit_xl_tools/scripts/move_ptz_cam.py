@@ -33,37 +33,123 @@ class PTZCamMove(object):
         self.pub_joint_pan_position = rospy.Publisher('/axis_camera/ptz_command',
                                                             ptz,
                                                             queue_size=1)
-
-
-    def blob_info_callback(self, msg):
-        rospy.loginfo("Blob info Detected==>"+str(msg.angular.z))
-        turn_value = msg.angular.z
-        yaw_actual_pos = self.mira_joint_dictionary.get("yaw_joint")
-        next_value = yaw_actual_pos + turn_value
-        rospy.loginfo("Move Head to Blob==>"+str(next_value))
-        #self.move_mira_yaw_joint(position=next_value)
-        self.move_all_joints(roll=0.0, pitch=0.0)
-
-    def move_all_joints(self, roll, pitch):
-        angle_roll = Float64()
-        angle_roll.data = roll
-        angle_pitch = Float64()
-        angle_pitch.data = pitch
         
-        self.pub_joint_pan_position.publish(angle_roll)
-        self.pub_joint_tilt_position.publish(angle_pitch)
+
+    def init_ptz_pos(self):
+        rospy.loginfo("Init Pos Start...")
+        ptz_object = ptz()
+        ptz_object.pan = pan
+        ptz_object.tilt = 0.5
+        ptz_object.zoom = zoom
         
+        rate = rospy.Rate(5)
+        for i in range(10):
+            self.move_all_joints(ptz_object.pan, ptz_object.tilt, ptz_object.zoom, ptz_object.relative)
+            rate.sleep()
+
+    def move_all_joints(self, pan, tilt, zoom, relative=True):
+        ptz_object = ptz()
+        ptz_object.pan = pan
+        ptz_object.tilt = tilt
+        ptz_object.zoom = zoom
+        ptz_object.relative = relative
+        
+        self.pub_joint_pan_position.publish(ptz_object)
+    
+    
+    def pan_camera(self):
+        
+        rate = rospy.Rate(10)
+        pan_speed = 1.0
+        tilt_speed = 0.0
+        zoom = 0.0
+        
+        rospy.loginfo("Pan left...")
+        for i in range(40):
+            self.move_all_joints(pan_speed, tilt_speed, zoom)
+            rate.sleep()
+            
+        
+        rospy.loginfo("Pan right...")
+        pan_speed *= -1
+        for i in range(80):
+            self.move_all_joints(pan_speed, tilt_speed, zoom)
+            rate.sleep()
+            
+        
+        rospy.loginfo("Pan center...")
+        pan_speed *= -1
+        for i in range(40):
+            self.move_all_joints(pan_speed, tilt_speed, zoom)
+            rate.sleep()
+            
+    def tilt_camera(self):
+        
+        rate = rospy.Rate(10)
+        pan_speed = 0.0
+        tilt_speed = 1.0
+        zoom = 0.0
+        
+        rospy.loginfo("Tilt left...")
+        for i in range(40):
+            self.move_all_joints(pan_speed, tilt_speed, zoom)
+            rate.sleep()
+            
+        
+        rospy.loginfo("Tilt right...")
+        tilt_speed *= -1
+        for i in range(80):
+            self.move_all_joints(pan_speed, tilt_speed, zoom)
+            rate.sleep()
+            
+        
+        rospy.loginfo("Tilt center...")
+        tilt_speed *= -1
+        for i in range(40):
+            self.move_all_joints(pan_speed, tilt_speed, zoom)
+            rate.sleep()
+            
+    def zoom_camera(self):
+        
+        rate = rospy.Rate(10)
+        pan_speed = 0.0
+        tilt_speed = 0.0
+        zoom = 100.0
+        
+        rospy.loginfo("Zoom in...")
+        for i in range(40):
+            self.move_all_joints(pan_speed, tilt_speed, zoom)
+            rate.sleep()
+            
+        
+        rospy.loginfo("Zoom out...")
+        zoom *= -1
+        for i in range(80):
+            self.move_all_joints(pan_speed, tilt_speed, zoom)
+            rate.sleep()
+            
+        
+        rospy.loginfo("Zoom in...")
+        zoom *= -1
+        for i in range(40):
+            self.move_all_joints(pan_speed, tilt_speed, zoom)
+            rate.sleep()
+
+    
     def start_loop(self):
         """
         Executed movements in a random way
         :return:
         """
-        rospy.loginfo("Hearing Blobs Moving Mira...")
+        rospy.loginfo("Start PTZ Moving Test...")
+        
         rospy.spin()
 
 
 
 if __name__ == "__main__":
-    rospy.init_node('ptz_cam_move_node', anonymous=True, log_level=rospy.WARN)
+    rospy.init_node('ptz_cam_move_node', anonymous=True, log_level=rospy.INFO)
     jointmover_object = PTZCamMove()
-    jointmover_object.start_loop()
+    #jointmover_object.pan_camera()
+    jointmover_object.tilt_camera()
+    #jointmover_object.zoom_camera()
