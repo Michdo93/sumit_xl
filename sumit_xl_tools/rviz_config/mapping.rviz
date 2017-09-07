@@ -124,6 +124,27 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
+        orbbec_astra_depth_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        orbbec_astra_depth_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        orbbec_astra_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        orbbec_astra_rgb_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        orbbec_astra_rgb_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
       Name: RobotModel
       Robot Description: robot_description
       TF Prefix: ""
@@ -145,7 +166,7 @@ Visualization Manager:
       Enabled: true
       Invert Rainbow: false
       Max Color: 255; 255; 255
-      Max Intensity: 999999
+      Max Intensity: 3.13891e-43
       Min Color: 0; 0; 0
       Min Intensity: 0
       Name: LaserScan
@@ -172,11 +193,11 @@ Visualization Manager:
     - Arrow Length: 0.3
       Class: rviz/PoseArray
       Color: 255; 25; 0
-      Enabled: false
+      Enabled: true
       Name: PoseArray
       Topic: /particlecloud
       Unreliable: false
-      Value: false
+      Value: true
     - Alpha: 0.7
       Class: rviz/Map
       Color Scheme: costmap
@@ -199,7 +220,7 @@ Visualization Manager:
       Buffer Length: 1
       Class: rviz/Path
       Color: 255; 85; 255
-      Enabled: false
+      Enabled: true
       Head Diameter: 0.3
       Head Length: 0.2
       Length: 0.3
@@ -216,7 +237,7 @@ Visualization Manager:
       Shaft Length: 0.1
       Topic: /move_base/DWAPlannerROS/local_plan
       Unreliable: false
-      Value: false
+      Value: true
     - Alpha: 1
       Buffer Length: 1
       Class: rviz/Path
@@ -341,15 +362,15 @@ Visualization Manager:
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 0.82327
-        Y: 1.47984
-        Z: -0.702986
+        X: 2.1134
+        Y: 1.55961
+        Z: -1.00628
       Name: Current View
       Near Clip Distance: 0.01
-      Pitch: 0.474797
+      Pitch: 0.769797
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 5.15858
+      Yaw: 5.00358
     Saved: ~
 Window Geometry:
   Camera:
