@@ -1,7 +1,8 @@
 <?xml version="1.0"?>
 <!-- NEW SUMIT XL NAVIGATION -->
 <launch>
-    
+  <!-- Start GPS to XY publication of the robot position -->
+  <include file="$(find sumit_xl_tools)/launch/start_gps_integration.launch" />
   <!--- Run AMCL -->
   <include file="$(find sumit_xl_tools)/launch/start_localization.launch" />
   <remap from="cmd_vel" to="/move_base/cmd_vel" />
