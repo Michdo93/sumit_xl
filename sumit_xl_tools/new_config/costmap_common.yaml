@@ -18,7 +18,7 @@ static:
 
 obstacles_laser:
     observation_sources: hokuyo_laser
-    laser: {sensor_frame: hokuyo_base_laser_link, data_type: LaserScan, clearing: true, marking: true, topic: hokuyo_base/scan, inf_is_valid: true}
+    hokuyo_laser: {sensor_frame: hokuyo_base_link, data_type: LaserScan, clearing: true, marking: true, topic: hokuyo_base/scan, inf_is_valid: true}
 
 inflation:
     inflation_radius: 1.0
