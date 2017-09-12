@@ -1,7 +1,6 @@
 <launch>
 
-<!-- Run the map server -->
-<include file="$(find sumit_xl_tools)/launch/start_map_server.launch" />
+
 
 <node pkg="amcl" type="amcl" name="amcl" output="screen">
 

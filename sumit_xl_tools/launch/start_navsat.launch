@@ -7,8 +7,8 @@
     <param name="zero_altitude" value="true"/>
     
     
-    <param name="broadcast_utm_transform" value="true"/>
-    <param name="publish_filtered_gps" value="true"/>
+    <param name="broadcast_utm_transform" value="false"/>
+    <param name="publish_filtered_gps" value="false"/>
 
     
     <param name="use_odometry_yaw" value="false"/>

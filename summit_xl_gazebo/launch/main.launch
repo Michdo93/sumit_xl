@@ -27,7 +27,7 @@
     <!-- Load the URDF into the ROS Parameter Server -->
     <param name="robot_description" command="$(find xacro)/xacro.py '$(find sumit_xl_tools)/robots/summit_xl_theconstruct.urdf.xacro'" />
 
-    <arg name="x" default="0.0" />
+    <arg name="x" default="1.0" />
     <arg name="y" default="0.0" />
     <arg name="z" default="0.0" />
     <arg name="roll" default="0"/>

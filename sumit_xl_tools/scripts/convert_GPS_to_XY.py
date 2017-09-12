@@ -12,15 +12,15 @@ reload(axy)
 
 # Define a local orgin, latitude and longitude in decimal degrees
 # Robotnik position at Fuente del Jarro
-olat = 39.5080331
-olon = -0.4619816
+olat = 0.0
+olon = 0.0
 
 # Pick a point not too far from the origin
 #lat = olat+0.01
 #lon = olon+0.01
 # Lecture of GPS after movin 1 meter in X, 0 in Y
-lat = 39.5080342638
-lon = -0.461972222638
+lat = 39.5080331
+lon = -0.4619816
 
 
 xg1, yg1 = gc.ll2xy(olat,olon,olat,olon)
