@@ -25,14 +25,16 @@
   </include>
 
   <!-- Load the URDF into the ROS Parameter Server -->
-  <param name="robot_description" command="$(find xacro)/xacro.py '$(find sumit_xl_tools)/robots/summit_xl_theconstruct.urdf.xacro'" />
+  <!--<param name="robot_description" command="$(find xacro)/xacro.py '$(find sumit_xl_tools)/robots/summit_xl_theconstruct.urdf.xacro'" />-->
+  <param name="robot_description" command="$(find xacro)/xacro.py '$(find sumit_xl_tools)/robots/summit_xl_hl_omni_theconstruct.urdf.xacro'" />
          
   <!-- Call a python script to the run a service call to gazebo_ros to spawn a URDF robot -->
   <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model" respawn="false" output="screen"
         args="-urdf -model summit_xl -param robot_description"/>
 
+    <include file="$(find sumit_xl_tools)/launch/start_persons_for_project.launch" />
+
     <include file="$(find sumit_xl_tools)/launch/start_movebase_new.launch" />
-    <include file="$(find sumit_xl_tools)/launch/start_person.launch" />
     <include file="$(find sumit_xl_tools)/launch/start_legdetector.launch" />
 
 </launch>

@@ -63,6 +63,9 @@
       <name>barrel_3</name>
       <pose>108 5 0 0 0 0</pose>
     </include>
-
+    <include>
+      <uri>model://Circuit_ql_2</uri>
+      <pose>0 -3.85 0 0 0 1.567</pose>
+    </include>
   </world>
 </sdf>

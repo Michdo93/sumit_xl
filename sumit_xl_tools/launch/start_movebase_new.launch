@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <!-- NEW SUMIT XL NAVIGATION -->
 <launch>
-
+    <!--
     <node pkg="sumit_xl_tools" type="publish_world_to_odom_and_map.py" respawn="false" name="utm_to_map_node" output="screen"/>
-
+    -->
     <!-- Start GPS to XY publication of the robot position -->
     
 
