@@ -1,12 +1,13 @@
 <?xml version="1.0"?>
 <!-- NEW SUMIT XL NAVIGATION -->
 <launch>
-    <!--<node pkg="sumit_xl_tools" type="publish_tf_utm_to_map.py" respawn="false" name="utm_to_map_node" output="screen"/>-->
-    
+
+    <node pkg="sumit_xl_tools" type="publish_world_to_odom_and_map.py" respawn="false" name="utm_to_map_node" output="screen"/>
+
     <!-- Start GPS to XY publication of the robot position -->
     
 
-    <include file="$(find sumit_xl_tools)/launch/start_gps_integration.launch" />
+    <include file="$(find sumit_xl_tools)/launch/start_navsat.launch" />
 
     
     <!-- Run the map server -->

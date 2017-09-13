@@ -10,35 +10,6 @@ import rospy
 import tf
 from nav_msgs.msg import Odometry
 
-    
-            
-            
-
-
-
-"""
-user:~/catkin_ws/src$ rostopic echo /tf_static                                                                                                                            
-transforms:                                                                                                                                                               
-  -                                                                                                                                                                       
-    header:                                                                                                                                                               
-      seq: 0                                                                                                                                                              
-      stamp:                                                                                                                                                              
-        secs: 1                                                                                                                                                           
-        nsecs: 523000000                                                                                                                                                  
-      frame_id: odom                                                                                                                                                      
-    child_frame_id: utm                                                                                                                                                   
-    transform:                                                                                                                                                            
-      translation:                                                                                                                                                        
-        x: -718233.596277                                                                                                                                                 
-        y: -4376228.42616                                                                                                                                                 
-        z: 0.0                                                                                                                                                            
-      rotation:                                                                                                                                                           
-        x: 3.48735665421e-05                                                                                                                                              
-        y: -0.0002817917922                                                                                                                                               
-        z: -3.04934731009e-06                                                                                                                                             
-        w: 0.999999959684
-"""
-
 
 def get_xy_based_on_lat_long(lat,lon, name):
     # Define a local orgin, latitude and longitude in decimal degrees
@@ -65,37 +36,7 @@ class GPSXY(object):
         self.y= 0.0
 
     def callback(self,msg):
-        """
-        user:~/catkin_ws/src$ rosmsg show nav_msgs/Odometry                                                                                                          
-    std_msgs/Header header                                                                                                                                       
-      uint32 seq                                                                                                                                                 
-      time stamp                                                                                                                                                 
-      string frame_id                                                                                                                                            
-    string child_frame_id                                                                                                                                        
-    geometry_msgs/PoseWithCovariance pose                                                                                                                        
-      geometry_msgs/Pose pose                                                                                                                                    
-        geometry_msgs/Point position                                                                                                                             
-          float64 x                                                                                                                                              
-          float64 y                                                                                                                                              
-          float64 z                                                                                                                                              
-        geometry_msgs/Quaternion orientation                                                                                                                     
-          float64 x                                                                                                                                              
-          float64 y                                                                                                                                              
-          float64 z                                                                                                                                              
-          float64 w                                                                                                                                              
-      float64[36] covariance                                                                                                                                     
-    geometry_msgs/TwistWithCovariance twist                                                                                                                      
-      geometry_msgs/Twist twist                                                                                                                                  
-        geometry_msgs/Vector3 linear                                                                                                                             
-          float64 x                                                                                                                                              
-          float64 y                                                                                                                                              
-          float64 z                                                                                                                                              
-        geometry_msgs/Vector3 angular                                                                                                                            
-          float64 x                                                                                                                                              
-          float64 y                                                                                                                                              
-          float64 z                                                                                                                                              
-      float64[36] covariance
-        """
+        
         self.x = msg.pose.pose.position.x
         self.y= msg.pose.pose.position.y
         
