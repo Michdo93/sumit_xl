@@ -167,9 +167,9 @@ Visualization Manager:
       Enabled: true
       Invert Rainbow: false
       Max Color: 255; 255; 255
-      Max Intensity: 9.28406e-37
+      Max Intensity: 1.1306e-37
       Min Color: 0; 0; 0
-      Min Intensity: 0
+      Min Intensity: 2.01787e-43
       Name: LaserScan
       Position Transformer: XYZ
       Queue Size: 10
@@ -203,14 +203,14 @@ Visualization Manager:
       Class: rviz/Map
       Color Scheme: costmap
       Draw Behind: false
-      Enabled: true
+      Enabled: false
       Name: GlobalCostmap
       Topic: /move_base/global_costmap/costmap
       Unreliable: false
-      Value: true
+      Value: false
     - Alpha: 0.7
       Class: rviz/Map
-      Color Scheme: map
+      Color Scheme: costmap
       Draw Behind: false
       Enabled: true
       Name: LocalCostmap
@@ -313,8 +313,6 @@ Visualization Manager:
           Value: true
         gps_link:
           Value: true
-        gps_origin:
-          Value: true
         hokuyo_base_link:
           Value: true
         imu_link:
@@ -339,9 +337,7 @@ Visualization Manager:
       Show Axes: true
       Show Names: true
       Tree:
-        gps_origin:
-          map:
-            {}
+        map:
           odom:
             base_footprint:
               base_link:

@@ -16,7 +16,7 @@ TrajectoryPlannerROS:
 
   # Goal Tolerance Parameters
   yaw_goal_tolerance: 0.1
-  xy_goal_tolerance: 0.2
+  xy_goal_tolerance: 1.0
   latch_xy_goal_tolerance: false
 
   # Forward Simulation Parameters
