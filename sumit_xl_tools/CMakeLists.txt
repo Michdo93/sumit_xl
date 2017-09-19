@@ -39,3 +39,8 @@ include_directories(
 #############
 ## Install ##
 #############
+
+install(
+  DIRECTORY config docs launch maps models new_config params robots rviz_config scripts spots srv
+  DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
+)
