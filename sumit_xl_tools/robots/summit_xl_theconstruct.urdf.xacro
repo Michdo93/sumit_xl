@@ -105,7 +105,7 @@
 	</xacro:sensor_gps>
 	
 	<xacro:sensor_orbbec_astra name="orbbec_astra" parent="base_link">
-	    <origin xyz="0.334 0.012 0.172" rpy="0 0 0"/>
+	    <origin xyz="0.334 0.012 0.162" rpy="0 0 0"/>
 	</xacro:sensor_orbbec_astra>
     
 <!--
