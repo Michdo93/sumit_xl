@@ -12,7 +12,10 @@
 	<xacro:include filename="$(find summit_xl_description)/urdf/bases/summit_xl_base.urdf.xacro" />
   
 	<!-- Import summit XL wheels -->
+	<!--
 	<xacro:include filename="$(find summit_xl_description)/urdf/wheels/rubber_wheel.urdf.xacro" />
+    -->
+    <xacro:include filename="$(find sumit_xl_tools)/urdf/wheels/rubber_wheel.urdf.xacro" />
     
 	<!-- Import all available sensors -->
 	<xacro:include filename="$(find robotnik_sensors)/urdf/all_sensors.urdf.xacro" />
